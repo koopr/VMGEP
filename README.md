@@ -31,12 +31,13 @@ The platform result table uses these abbreviations. Default hyperparameters are 
 
 ## Online platform
 
-VMGEP-RMZ runs on the online platform (http://user.ebreed.cn:9992/scb/#/model/modelVmgep), which allows seed companies to simulate and evaluate multi-year, multi-site phenotypes from the genotypes of parents or varieties alone. Sign in, choose target sites and years, and upload a tab- or comma-separated genotype file: the first column is the variety ID and the remaining 16,946 columns are `0`/`1`/`2` dosages in the released marker order (IRGSP-1.0 rice45, <https://jun2026-plants.ensembl.org>). The marker table can be downloaded from the platform. Results give nine trait predictions per variety and environment and can be exported as CSV. They are simulations to guide trial design and candidate shortlisting, not a substitute for official multi-environment trials or variety registration.
+VMGEP-RMZ runs on the online platform (http://user.ebreed.cn:9992/scb/#/model/modelVmgep), which allows seed companies to simulate and evaluate multi-year, multi-site phenotypes from the genotypes of parents or varieties alone. Sign in, choose target sites and years, and upload a tab- or comma-separated genotype file: the first column is the variety ID and the remaining 16,946 columns are `0`/`1`/`2` dosages in the released marker order (IRGSP-1.0 rice45, <https://jun2026-plants.ensembl.org>). The marker table can be downloaded from the platform or taken from `data/snp_reference.csv` in this repository. Results give nine trait predictions per variety and environment and can be exported as CSV. They are simulations to guide trial design and candidate shortlisting, not a substitute for official multi-environment trials or variety registration.
 
 ## Repository layout
 
 ```
 assets/              model framework figure
+data/snp_reference.csv  16,946-marker reference table
 demo/data/           ten-row demo dataset
 src/vmgep/
   settings.py        trait order, data path and validation fraction
@@ -74,6 +75,8 @@ The full input data are not included; `demo/data/` provides a ten-row synthetic 
 | `raw/lp_snp_matrix.txt` | LP SNP dosage matrix |
 | `raw/sample_alias_map.txt` | sample alias mapping |
 | `processed/environment_daily_byvar_standardized.csv` | standardized daily weather, 11 variables x 366 days per location |
+
+Genotype columns follow the marker order of `data/snp_reference.csv`: 16,946 markers with columns `snp_index`, `chrom`, `pos`, `snp_id`, `allele1` and `allele2`. The released weights expect this marker set; the ten-row demo uses 64 synthetic markers and only checks that the code runs.
 
 ## Demo data
 
@@ -119,7 +122,7 @@ model = load_rmz("weights/vmgep_rmz_s42.pt")
 pred = predict(model, G, E, rows)
 ```
 
-`G` has shape `(n, n_markers)` with SNP dosages, `E` has shape `(n, 366, 11)` with daily weather and `rows` are the row indices to predict. The result has shape `(len(rows), 9)`; traits that were not fitted are `NaN`.
+`G` has shape `(n, n_markers)` with SNP dosages in the order of `data/snp_reference.csv` (16,946 markers for the released weights), `E` has shape `(n, 366, 11)` with daily weather and `rows` are the row indices to predict. The result has shape `(len(rows), 9)`; traits that were not fitted are `NaN`.
 
 ## License
 
