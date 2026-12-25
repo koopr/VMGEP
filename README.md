@@ -2,7 +2,7 @@
 
 Rice yield depends on both genotype and environment, yet most genomic-selection models use markers alone and treat the environment as noise. VMGEP-RMZ is a rice-specific foundation model that takes a variety's genotype and daily weather at a target site and predicts nine agronomic traits. It was trained on 2016-2024 trials across 16 ecological zones, 216 sites, 1,399 environments and 249 varieties in China, and tested on 259 indica hybrids from an independent breeding programme grown in 317 environments.
 
-VMGEP-RMZ is available on the online platform (http://user.ebreed.cn:9992/scb/#/model/VMGEP). This repository contains the model framework code, a training script and a simple inference utility.
+VMGEP-RMZ is available on the online platform (http://user.ebreed.cn:9992/scb/#/model/modelVmgep). This repository contains the model framework code, a training script and a simple inference utility.
 
 ## Model framework
 
@@ -31,7 +31,7 @@ The platform result table uses these abbreviations. Default hyperparameters are 
 
 ## Online platform
 
-VMGEP-RMZ runs on the online platform (http://user.ebreed.cn:9992/scb/#/model/VMGEP), which allows seed companies to simulate and evaluate multi-year, multi-site phenotypes from the genotypes of parents or varieties alone. Sign in, choose target sites and years, and upload a tab- or comma-separated genotype file: the first column is the variety ID and the remaining 16,946 columns are `0`/`1`/`2` dosages in the released marker order (IRGSP-1.0 rice45, <https://jun2026-plants.ensembl.org>). The marker table can be downloaded from the platform. Results give nine trait predictions per variety and environment and can be exported as CSV. They are simulations to guide trial design and candidate shortlisting, not a substitute for official multi-environment trials or variety registration.
+VMGEP-RMZ runs on the online platform (http://user.ebreed.cn:9992/scb/#/model/modelVmgep), which allows seed companies to simulate and evaluate multi-year, multi-site phenotypes from the genotypes of parents or varieties alone. Sign in, choose target sites and years, and upload a tab- or comma-separated genotype file: the first column is the variety ID and the remaining 16,946 columns are `0`/`1`/`2` dosages in the released marker order (IRGSP-1.0 rice45, <https://jun2026-plants.ensembl.org>). The marker table can be downloaded from the platform. Results give nine trait predictions per variety and environment and can be exported as CSV. They are simulations to guide trial design and candidate shortlisting, not a substitute for official multi-environment trials or variety registration.
 
 ## Repository layout
 
