@@ -85,6 +85,10 @@ VMGEP_DATA_DIR=demo/data python scripts/train_rmz.py --epochs 2 --threads 2 --mi
 
 On Windows use `set VMGEP_DATA_DIR=demo/data` in the command prompt or `$env:VMGEP_DATA_DIR="demo/data"` in PowerShell. The run writes `demo_out/vmgep_demo.pt`, which can be loaded with `load_rmz` in the inference example below. The demo values are random and only meant for checking that the code runs.
 
+## Model weights
+
+The trained checkpoint `vmgep_rmz_s42.pt` (seed 42, 116 MB) and its metadata `vmgep_rmz_s42_meta.json` are attached to the release <https://github.com/koopr/VMGEP/releases/tag/model-rmz-s42>. GitHub rejects files larger than 100 MB in a repository, so the checkpoint is distributed as a release asset rather than committed. Download it and pass the path to `load_rmz` as shown under Inference.
+
 ## Training
 
 ```bash
