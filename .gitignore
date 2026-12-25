@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+weights/
+results/
+*.pt
+*.ckpt
+*.pth
+.pytest_cache/
+.DS_Store
+Thumbs.db
